@@ -2,7 +2,9 @@
 
 **Rajat Kumar**, M.Sc. student in Power Engineering, BTU Cottbus-Senftenberg
 
-[Read the paper (PDF)](paper/paper.pdf) · [Open the notebook](notebook.ipynb) · [Excel calculator](results/calculator.xlsx) · [Setup guide](SETUP.md)
+[![Tests](https://github.com/errajat060/high-pressure-aem-stack-design/actions/workflows/tests.yml/badge.svg)](https://github.com/errajat060/high-pressure-aem-stack-design/actions/workflows/tests.yml)
+
+[Read the paper (PDF)](paper/paper.pdf) · [Open the notebook](notebook.ipynb) · [Excel calculator](results/calculator.xlsx) · [Setup guide](SETUP.md) · [Lesson](LESSON.md)
 
 ![Animation of the main result](figures/animation.gif)
 
@@ -18,6 +20,8 @@ Hydrogen is stored at high pressure, so it seems clever to make it at high press
 Not in this model. At 35 bar the hydrogen costs 6.40 EUR/kg, at 1.5 bar with a compressor 4.71 EUR/kg. The thick membrane needed for safety wastes more electricity than the compressor uses.
 
 </details>
+
+Want to understand the calculation? The [lesson](LESSON.md) builds it up step by step.
 
 ## Results
 
@@ -39,6 +43,7 @@ Not in this model. At 35 bar the hydrogen costs 6.40 EUR/kg, at 1.5 bar with a c
 | GAMS 55 | [gams/explore.gms](gams/explore.gms) | the same six cases as a nonlinear program |
 | Excel | [results/calculator.xlsx](results/calculator.xlsx) | change an input, see the result, no code needed |
 | Jupyter | [notebook.ipynb](notebook.ipynb) | short guided tour |
+| Lesson | [LESSON.md](LESSON.md) | the idea explained step by step, with code and an exercise |
 | LaTeX | [paper/paper.tex](paper/paper.tex) | paper |
 
 The [tests](tests) check that the programs agree.
