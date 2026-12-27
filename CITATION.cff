@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "How much pressure should an AEM electrolysis stack deliver?"
+authors:
+  - family-names: Kumar
+    given-names: Rajat
+date-released: 2026-12-27
+license: MIT
+url: "https://github.com/errajat060/high-pressure-aem-stack-design"
