@@ -46,7 +46,21 @@ Want to understand the calculation? The [lesson](LESSON.md) builds it up step by
 | Lesson | [LESSON.md](LESSON.md) | the idea explained step by step, with code and an exercise |
 | LaTeX | [paper/paper.tex](paper/paper.tex) | paper |
 
-The [tests](tests) check that the programs agree.
+### Same question, same answer
+
+| Result | Python | MATLAB | GAMS | Excel |
+|---|---|---|---|---|
+| Cost at 10 bar, 20 % minimum load, EUR/kg | 5.0219 | 5.0219 | 5.0219 |  |
+| Cost at 10 bar, 60 % minimum load, EUR/kg | 4.7230 | 4.7230 | 4.7230 |  |
+| Membrane at 10 bar, 20 % minimum load, µm | 215.8 | 215.8 | 215.8 |  |
+
+An empty field means that the program was not used for this number. The [tests](tests) compare the programs after every change, and GitHub runs them on Linux, Windows and macOS.
+
+## Knowledge used in this project
+
+**Engineering and economics:** electrochemistry, gas permeation and safety limits, model calibration and testing against a measurement, mechanical design of a pressurized stack, constrained nonlinear optimization.
+
+**Software:** Python, NumPy, SciPy, pandas, Matplotlib, Jupyter, MATLAB, GAMS, Excel, LaTeX, Git and GitHub Actions.
 
 ## Data
 
