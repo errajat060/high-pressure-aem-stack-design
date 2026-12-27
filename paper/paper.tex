@@ -1,31 +1,30 @@
-\documentclass[11pt,a4paper]{article}
-\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage{lmodern,microtype,amsmath,booktabs,graphicx,textcomp,xcolor,listings,xurl}
-\usepackage[margin=2.4cm]{geometry}\usepackage[hidelinks]{hyperref}\usepackage[font=small,labelfont=bf]{caption}\usepackage{placeins,adjustbox}
-\hypersetup{pdftitle={How much pressure should an AEM electrolysis stack deliver?},pdfauthor={Rajat Kumar}}
-\lstset{basicstyle=\ttfamily\scriptsize,breaklines=true,columns=fullflexible,keepspaces=true,frame=single,rulecolor=\color{gray!50},commentstyle=\color{gray!80!black},upquote=true}
-\emergencystretch=2em
-\title{\textbf{How much pressure should an AEM electrolysis stack deliver?}}
-\author{Rajat Kumar\\\small M.Sc. student in Power Engineering, BTU Cottbus-Senftenberg\\\small \url{https://github.com/errajat060/high-pressure-aem-stack-design}}
-\date{27 December 2026}
+\documentclass[conference,a4paper]{IEEEtran}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage{newtxtext,newtxmath,microtype,amsmath,booktabs,graphicx,textcomp,xcolor,listings,xurl,adjustbox,cite,placeins}
+\usepackage[hidelinks]{hyperref}\hypersetup{pdftitle={How much pressure should an AEM electrolysis stack deliver?},pdfauthor={Rajat Kumar}}\urlstyle{same}
+\lstset{basicstyle=\ttfamily\footnotesize,breaklines=true,columns=fullflexible,keepspaces=true,frame=single,rulecolor=\color{gray!50},commentstyle=\color{gray!80!black},upquote=true}
+\emergencystretch=1.5em
+\title{How much pressure should an AEM electrolysis stack deliver?}
+\author{\IEEEauthorblockN{Rajat Kumar}\IEEEauthorblockA{M.Sc. student in Power Engineering\\Brandenburg University of Technology Cottbus-Senftenberg, Germany\\\url{https://github.com/errajat060/high-pressure-aem-stack-design}\\27 December 2026}}
 \begin{document}\maketitle
-\begin{abstract}\noindent High pressure in the stack saves compression work but pushes hydrogen through the membrane. A cell model calibrated with two published points of an anion exchange membrane (AEM) cell is combined with a crossover limit, a mechanical compressor and a simple clamping calculation. The model predicts 0.19 \% hydrogen in oxygen for an operating point where 0.2 \% was measured. If the stack must be able to run at 20 \% load, hydrogen delivered at 350 bar costs 4.71 EUR/kg with a stack at 1.5 bar and 6.40 EUR/kg at 35 bar. Safe part-load operation, not strength, sets the limit in this model.\end{abstract}
-\noindent\small\textit{Independent working paper, not peer reviewed. The question comes from the public list of thesis topics at BTU Cottbus-Senftenberg. The paper is not a publication of the university, and the chairs named here have not reviewed it.}\normalsize
+\begin{abstract}High pressure in the stack saves compression work but pushes hydrogen through the membrane. A cell model calibrated with two published points of an anion exchange membrane (AEM) cell is combined with a crossover limit, a mechanical compressor and a simple clamping calculation. The model predicts 0.19 \% hydrogen in oxygen for an operating point where 0.2 \% was measured. If the stack must be able to run at 20 \% load, hydrogen delivered at 350 bar costs 4.71 EUR/kg with a stack at 1.5 bar and 6.40 EUR/kg at 35 bar. Safe part-load operation, not strength, sets the limit in this model.\end{abstract}
+\begin{IEEEkeywords}anion exchange membrane, water electrolysis, high pressure, gas crossover, stack design\end{IEEEkeywords}
+\begingroup\renewcommand\thefootnote{}\footnotetext{Independent working paper, not peer reviewed. The question comes from the public list of thesis topics at BTU Cottbus-Senftenberg. The paper is not a publication of the university, and the chairs named here have not reviewed it.}\endgroup
 
-\section{Question}
+\section{Introduction}
 The Chair of Thermal Energy Technology at BTU Cottbus-Senftenberg lists the design of a high-pressure AEM electrolysis cell and of a cell stack as thesis topics \cite{btutet}. The first design decision is the pressure itself. This paper asks which pressure, membrane thickness and current density give the cheapest hydrogen at 350 bar when the gas must stay safe at part load.
-\section{Earlier work}
+\section{Related Work}
 Emin et al. \cite{emin} review AEM electrolysis from membranes to system components. Moreno-Gonz\'alez et al. \cite{moreno} ran an AEM cell for more than one year and report voltage, resistance and hydrogen permeability. Klinger et al. \cite{klinger} measured hydrogen transport through AEMs at ambient pressure. Wienken et al. \cite{wienken} modelled a commercial rack of 2.4 kW modules, and Koh et al. \cite{koh} assess cost and life cycle.
 
 At BTU, high-pressure and high-temperature alkaline cells were tested by Sakkas et al. \cite{sakkas} and Gillung et al. \cite{gillung}, and Reimann et al. \cite{reimann25} published a quasi-2D thermal stack model for PEM electrolysis. The model below is zero-dimensional and uses none of their data.
-\section{Model}
+\section{Method}
 The voltage is
-\begin{equation} U = U_\mathrm{rev}(T) + \frac{RT}{2F}\ln p + b \log_{10}\frac{i}{i_0} + \left(R_0 + \frac{\delta}{\sigma}\right) i \end{equation}
+\begin{equation} \begin{split} U ={}& U_\mathrm{rev}(T) + \frac{RT}{2F}\ln p + b \log_{10}\frac{i}{i_0} \\ &+ \left(R_0 + \frac{\delta}{\sigma}\right) i \end{split} \end{equation}
 with hydrogen pressure $p$, wet membrane thickness $\delta$ and conductivity $\sigma$. $U_\mathrm{rev}$ follows LeRoy et al. \cite{leroy}. The published points 1.8 V at 1.6 A/cm\textsuperscript{2} and 2.0 V at 2.5 A/cm\textsuperscript{2} (80 \textdegree C, 1 M KOH) \cite{moreno} fix the two unknowns: a total resistance of 201 m$\Omega$ cm\textsuperscript{2} and $i_0 = 1.77$ mA/cm\textsuperscript{2}. The measured high-frequency resistance of 103 m$\Omega$ cm\textsuperscript{2} is assigned to the 115 \textmu m membrane.
 
 Hydrogen crosses the membrane at the rate $\dot n_x = \Pi\, p/\delta$ with the measured permeability $\Pi = 1.65\cdot10^{-16}$ mol/(s cm Pa) \cite{moreno}. The oxygen side is at ambient pressure. The hydrogen content of the oxygen is
 \begin{equation} y = \frac{\dot n_x}{i/(4F) + \dot n_x} \le 1.5\,\%, \end{equation}
 the level at which industrial units are often shut down according to \cite{moreno}. The limit has to hold at the lowest allowed load.
-\begin{center}\small\begin{adjustbox}{max width=\textwidth}\begin{tabular}{lll}\toprule
+\begin{table*}[t]\centering\caption{Inputs of the cell and stack model}\footnotesize\begin{adjustbox}{max width=\textwidth}\begin{tabular}{lll}\toprule
 Quantity & Value & Origin \\ \midrule
 Permeability & $1.65\cdot10^{-16}$ mol/(s cm Pa), 60 \textdegree C & \cite{moreno} \\
 Voltage points, HFR, thickness & see text & \cite{moreno} \\
@@ -35,17 +34,20 @@ Cell area cost & 5000 EUR/m\textsuperscript{2}, 12.6 \% per year & assumed \\
 Compressor to 350 bar & 3 stages, 55 \% efficiency & assumed \\
 Electricity, full-load hours & 89.3 EUR/MWh, 5000 h & mean 2025 price; assumed \\
 Seal load, safety on pressure & 150 N/mm, factor 1.5 & assumed \\
-\bottomrule\end{tabular}\end{adjustbox}\end{center}
+\bottomrule\end{tabular}\end{adjustbox}\end{table*}
 
-\section{Results}
-\textbf{Check against a measurement that was not used for the fit.} For 0.2 A/cm\textsuperscript{2}, 70 \textdegree C and ambient pressure the model gives 0.19 \% hydrogen in oxygen. Moreno-Gonz\'alez et al. \cite{moreno} measured a stable 0.2 \%.
+\section{Results and Discussion}
+\subsection{Check against a measurement that was not used for the fit}
+For 0.2 A/cm\textsuperscript{2}, 70 \textdegree C and ambient pressure the model gives 0.19 \% hydrogen in oxygen. Moreno-Gonz\'alez et al. \cite{moreno} measured a stable 0.2 \%.
 
-\textbf{Pressure narrows the load range.} With the 115 \textmu m membrane and a rated 1.6 A/cm\textsuperscript{2}, the lowest safe load is 3 \% at 1.5 bar, 23 \% at 10 bar and 80 \% at 35 bar (Figure 2). For a load range down to 20 \% this membrane allows 8.8 bar.
-\begin{figure}[htbp]\centering\includegraphics[width=0.7\textwidth]{../figures/fig1_voltage.png}\caption{Voltage model and the two published points used for the fit.}\end{figure}
-\begin{figure}[htbp]\centering\includegraphics[width=0.7\textwidth]{../figures/fig2_min_load.png}\caption{Lowest safe load. Above 100 \% the cell cannot run safely at all.}\end{figure}
+\subsection{Pressure narrows the load range}
+With the 115 \textmu m membrane and a rated 1.6 A/cm\textsuperscript{2}, the lowest safe load is 3 \% at 1.5 bar, 23 \% at 10 bar and 80 \% at 35 bar (Fig.~2). For a load range down to 20 \% this membrane allows 8.8 bar.
+\begin{figure}[t]\centering\includegraphics[width=\columnwidth]{../figures/fig1_voltage.png}\caption{Voltage model and the two published points used for the fit.}\end{figure}
+\begin{figure}[t]\centering\includegraphics[width=\columnwidth]{../figures/fig2_min_load.png}\caption{Lowest safe load. Above 100 \% the cell cannot run safely at all.}\end{figure}
 
-\textbf{Cheapest cell for each pressure.} The table shows the optimum when 20 \% load must be possible, with a round stack of 500 cm\textsuperscript{2} cells for 2 kg/h.
-\begin{center}\small\begin{adjustbox}{max width=\textwidth}\begin{tabular}{rrrrrrrrr}\toprule
+\subsection{Cheapest cell for each pressure}
+Table~II shows the optimum when 20 \% load must be possible.
+\begin{table*}[t]\centering\caption{Cheapest cell for each pressure (20 \% minimum load) and round stack of 500 cm\textsuperscript{2} cells for 2 kg/h}\footnotesize\begin{adjustbox}{max width=\textwidth}\begin{tabular}{rrrrrrrrr}\toprule
 bar & A/cm\textsuperscript{2} & \textmu m & V & kWh/kg & EUR/kg & cells & force, kN & end plate, mm \\ \midrule
 1.5 & 0.97 & 32 & 1.59 & 48.9 & 4.71 & 110 & 147 & 19 \\
 5 & 0.97 & 108 & 1.67 & 50.1 & 4.82 & 110 & 180 & 21 \\
@@ -53,34 +55,36 @@ bar & A/cm\textsuperscript{2} & \textmu m & V & kWh/kg & EUR/kg & cells & force,
 20 & 1.39 & 300 & 2.03 & 58.9 & 5.50 & 77 & 321 & 28 \\
 35 & 2.44 & 300 & 2.45 & 70.1 & 6.40 & 44 & 462 & 34 \\
 50 & 3.48 & 300 & 2.85 & 81.2 & 7.35 & 31 & 603 & 39 \\
-\bottomrule\end{tabular}\end{adjustbox}\end{center}
+\bottomrule\end{tabular}\end{adjustbox}\end{table*}
 
-Every step in pressure asks for a thicker membrane, and the added voltage costs more than the compressor saves. From 20 bar the thickness limit of 300 \textmu m is reached, and the only way to stay safe is a higher current density. At 70 bar no design meets the limit. If 40 \% minimum load is enough, 5 bar costs the same as 1.5 bar (4.71 EUR/kg) and 35 bar costs 5.35 EUR/kg (Figure 3).
-\begin{figure}[htbp]\centering\includegraphics[width=0.7\textwidth]{../figures/fig3_cost.png}\caption{Hydrogen cost at 350 bar for two part-load requirements.}\end{figure}
+Every step in pressure asks for a thicker membrane, and the added voltage costs more than the compressor saves. From 20 bar the thickness limit of 300 \textmu m is reached, and the only way to stay safe is a higher current density. At 70 bar no design meets the limit. If 40 \% minimum load is enough, 5 bar costs the same as 1.5 bar (4.71 EUR/kg) and 35 bar costs 5.35 EUR/kg (Fig.~3).
+\begin{figure}[t]\centering\includegraphics[width=\columnwidth]{../figures/fig3_cost.png}\caption{Hydrogen cost at 350 bar for two part-load requirements.}\end{figure}
 
-\textbf{What would change the answer.} A membrane with lower permeability at the same conductivity, or a catalyst that recombines hydrogen on the oxygen side, relaxes the limit directly, because the required thickness is proportional to $\Pi p$. The clamping force grows from 147 to 462 kN between 1.5 and 35 bar, which ordinary tie rods and steel end plates can carry.
-\FloatBarrier
-\section{Checks}
+\subsection{What would change the answer}
+A membrane with lower permeability at the same conductivity, or a catalyst that recombines hydrogen on the oxygen side, relaxes the limit directly, because the required thickness is proportional to $\Pi p$. The clamping force grows from 147 to 462 kN between 1.5 and 35 bar, which ordinary tie rods and steel end plates can carry.
+\section{Verification}
 Python (SLSQP), MATLAB (fminsearch, with the crossover limit solved for the thickness) and GAMS (nonlinear program) use different algorithms. They agree on the lowest cost within $10^{-3}$ EUR/kg at every compared pressure, and both Python and MATLAB report 70 bar as infeasible. The tests in the repository repeat these comparisons.
-\section{Limits}
+\section{Limitations}
 Two voltage points cannot separate activation from resistance, so the Tafel slope is assumed. The permeability was measured at 60 \textdegree C in humid gas, up to about 1 bar, and is used here at 80 \textdegree C and up to 70 bar. Membrane creep, balanced-pressure operation, recombination catalysts and stack ageing are left out. The purchase cost of the compressor is not included either; it would favour a higher stack pressure. Very thin membranes at low pressure may not be durable. The end plate is a hand calculation and no design for manufacture; a real pressure stack needs an engineering code check.
-\section{Code and data}
+\section{Conclusion}
+In this model high stack pressure does not pay when the stack has to follow a fluctuating power supply, because the thicker membrane costs more electricity than the compressor saves. A moderate pressure of a few bar with external compression is the better starting point. The result would change with a less permeable membrane or with a recombination catalyst, and these are the two most useful topics for experiments.
+\section*{Code and Data}
 All code, input data and results are in the repository named above under the MIT licence. Software: Python 3 with NumPy, SciPy (HiGHS solver), pandas and Matplotlib; MATLAB R2026b; GAMS 55 with a demo licence. 
-\begin{thebibliography}{99}\small\raggedright
-\bibitem{btutet} BTU Cottbus-Senftenberg, Chair of Thermal Energy Technology (2026). Topics for theses (in German), page dated 26.03.2026. \url{https://www.b-tu.de/fg-thermische-energietechnik/lehre/abschlussarbeiten}
-\bibitem{moreno} Moreno-González, M., Mardle, P., Zhu, S., Gholamkhass, B., Jones, S., Chen, N., Britton, B., Holdcroft, S. (2023). One year operation of an anion exchange membrane water electrolyzer utilizing Aemion+\textsuperscript{\textregistered} membrane: Minimal degradation, low H2 crossover and high efficiency. Journal of Power Sources Advances 19, 100109. \url{https://doi.org/10.1016/j.powera.2023.100109}
-\bibitem{klinger} Klinger, A., Strobl, O., Michaels, H., Kress, M., Martic, N., Maltenberger, A., Britton, B., Belletti, A., Eichel, R., Schmid, G. (2024). Transport of Hydrogen Through Anion Exchange Membranes in Water Electrolysis. Advanced Materials Interfaces 12, 2400515. \url{https://doi.org/10.1002/admi.202400515}
-\bibitem{wienken} Wienken, E. S., Compart, J., Puszkiel, J. A., Klassen, T., Jepsen, J. (2026). Zero-dimensional process simulation model of an anion exchange membrane water electrolyzer system. Chemical Engineering Journal 539, 177238. \url{https://doi.org/10.1016/j.cej.2026.177238}
-\bibitem{emin} Emin, A., Liu, J., Sun, X. (2026). Recent Progress in Anion Exchange Membrane Water Electrolysis: From Membrane Materials to System Components. Membranes 16, 185. \url{https://doi.org/10.3390/membranes16060185}
-\bibitem{koh} Koh, S., Ha, J., Kim, D., Kim, S., Jin, S., Choi, S., Lee, B. (2027). Life cycle and techno-economic assessment of anion exchange membrane electrolysis: Cradle-to-gate supply chain emissions and scale-dependent cost analysis. Applied Energy 427, 128940. \url{https://doi.org/10.1016/j.apenergy.2026.128940}
-\bibitem{sakkas} Sakkas, N. P., Gillung, F., Thummar, K., Abang, R., Röntzsch, L. (2025). Advanced pressurized alkaline water electrolysis at high temperatures up to 130 \textdegree{}C. International Journal of Hydrogen Energy 149, 150075. \url{https://doi.org/10.1016/j.ijhydene.2025.150075}
-\bibitem{gillung} Gillung, F., Dhanani, H. S., Thummar, K., Bonfanti, B., Ramunni, A., Thür, R., Röntzsch, L. (2026). Experimental evaluation of state-of-the-art electrode and separator materials under advanced alkaline water electrolysis operation conditions. International Journal of Hydrogen Energy 267, 156997. \url{https://doi.org/10.1016/j.ijhydene.2026.156997}
-\bibitem{reimann25} Reimann, A., Kohlenbach, P., Röntzsch, L., Schneider, C. (2025). Development and validation of a quasi-2D electrolysis stack model with a focus on dynamic thermal behavior. International Journal of Hydrogen Energy 118, 457-471. \url{https://doi.org/10.1016/j.ijhydene.2025.03.225}
-\bibitem{leroy} LeRoy, R. L., Bowen, C. T., LeRoy, D. J. (1980). The Thermodynamics of Aqueous Water Electrolysis. Journal of The Electrochemical Society 127, 1954-1962. \url{https://doi.org/10.1149/1.2130044}
+\begin{thebibliography}{99}
+\bibitem{btutet} BTU Cottbus-Senftenberg, Chair of Thermal Energy Technology (2026). Topics for theses (in German), page dated 26.03.2026. [Online]. Available: \url{https://www.b-tu.de/fg-thermische-energietechnik/lehre/abschlussarbeiten}
+\bibitem{emin} A. Emin, J. Liu, and X. Sun, ``Recent Progress in Anion Exchange Membrane Water Electrolysis: From Membrane Materials to System Components,'' \textit{Membranes}, vol. 16, Art. no. 185, 2026, doi: \href{https://doi.org/10.3390/membranes16060185}{\nolinkurl{10.3390/membranes16060185}}.
+\bibitem{moreno} M. Moreno-González, P. Mardle, S. Zhu, B. Gholamkhass, S. Jones, N. Chen, B. Britton, and S. Holdcroft, ``One year operation of an anion exchange membrane water electrolyzer utilizing Aemion+\textsuperscript{\textregistered} membrane: Minimal degradation, low H2 crossover and high efficiency,'' \textit{Journal of Power Sources Advances}, vol. 19, Art. no. 100109, 2023, doi: \href{https://doi.org/10.1016/j.powera.2023.100109}{\nolinkurl{10.1016/j.powera.2023.100109}}.
+\bibitem{klinger} A. Klinger, O. Strobl, H. Michaels, M. Kress, N. Martic, A. Maltenberger, B. Britton, A. Belletti, R.-A. Eichel, and G. Schmid, ``Transport of Hydrogen Through Anion Exchange Membranes in Water Electrolysis,'' \textit{Advanced Materials Interfaces}, vol. 12, Art. no. 2400515, 2024, doi: \href{https://doi.org/10.1002/admi.202400515}{\nolinkurl{10.1002/admi.202400515}}.
+\bibitem{wienken} E. S. Wienken, J. Compart, J. A. Puszkiel, T. Klassen, and J. Jepsen, ``Zero-dimensional process simulation model of an anion exchange membrane water electrolyzer system,'' \textit{Chemical Engineering Journal}, vol. 539, Art. no. 177238, 2026, doi: \href{https://doi.org/10.1016/j.cej.2026.177238}{\nolinkurl{10.1016/j.cej.2026.177238}}.
+\bibitem{koh} S. Koh, J. Ha, D. Kim, S. Kim, S. Jin, S. Choi, and B. Lee, ``Life cycle and techno-economic assessment of anion exchange membrane electrolysis: Cradle-to-gate supply chain emissions and scale-dependent cost analysis,'' \textit{Applied Energy}, vol. 427, Art. no. 128940, 2027, doi: \href{https://doi.org/10.1016/j.apenergy.2026.128940}{\nolinkurl{10.1016/j.apenergy.2026.128940}}.
+\bibitem{sakkas} N. P. Sakkas, F. Gillung, K. Thummar, R. Abang, and L. Röntzsch, ``Advanced pressurized alkaline water electrolysis at high temperatures up to 130 \textdegree{}C,'' \textit{International Journal of Hydrogen Energy}, vol. 149, Art. no. 150075, 2025, doi: \href{https://doi.org/10.1016/j.ijhydene.2025.150075}{\nolinkurl{10.1016/j.ijhydene.2025.150075}}.
+\bibitem{gillung} F. Gillung, H. S. Dhanani, K. Thummar, B. Bonfanti, A. Ramunni, R. Thür, and L. Röntzsch, ``Experimental evaluation of state-of-the-art electrode and separator materials under advanced alkaline water electrolysis operation conditions,'' \textit{International Journal of Hydrogen Energy}, vol. 267, Art. no. 156997, 2026, doi: \href{https://doi.org/10.1016/j.ijhydene.2026.156997}{\nolinkurl{10.1016/j.ijhydene.2026.156997}}.
+\bibitem{reimann25} A. Reimann, P. Kohlenbach, L. Röntzsch, and C. Schneider, ``Development and validation of a quasi-2D electrolysis stack model with a focus on dynamic thermal behavior,'' \textit{International Journal of Hydrogen Energy}, vol. 118, pp. 457--471, 2025, doi: \href{https://doi.org/10.1016/j.ijhydene.2025.03.225}{\nolinkurl{10.1016/j.ijhydene.2025.03.225}}.
+\bibitem{leroy} R. L. LeRoy, C. T. Bowen, and D. J. LeRoy, ``The Thermodynamics of Aqueous Water Electrolysis,'' \textit{Journal of The Electrochemical Society}, vol. 127, pp. 1954--1962, 1980, doi: \href{https://doi.org/10.1149/1.2130044}{\nolinkurl{10.1149/1.2130044}}.
 \end{thebibliography}
-\clearpage\appendix
-\section{MATLAB code}
+\clearpage\onecolumn\appendices
+\section{MATLAB Code}
 \lstinputlisting[language=Matlab]{../matlab/model.m}
-\section{GAMS code}
+\section{GAMS Code}
 \lstinputlisting{../gams/model.gms}
 \end{document}
