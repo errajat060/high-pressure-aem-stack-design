@@ -2,9 +2,22 @@
 
 **Rajat Kumar**, M.Sc. student in Power Engineering, BTU Cottbus-Senftenberg
 
-[Read the paper (PDF)](paper/paper.pdf) · [Open the notebook](notebook.ipynb)
+[Read the paper (PDF)](paper/paper.pdf) · [Open the notebook](notebook.ipynb) · [Excel calculator](results/calculator.xlsx) · [Setup guide](SETUP.md)
 
-The question comes from the public thesis topics of the Chair of Thermal Energy Technology at BTU Cottbus-Senftenberg: *Auslegung einer Hochdruck-AEM-Elektrolyse-Zelle / eines Hochdruck-AEM-Elektrolyse-Zellstapels* ([list of topics](https://www.b-tu.de/fg-thermische-energietechnik/lehre/abschlussarbeiten)). This is an independent working paper. It is not peer reviewed, and it is not a publication of the university or the chair.
+![Animation of the main result](figures/animation.gif)
+
+## New to the topic? Start here
+
+Hydrogen is stored at high pressure, so it seems clever to make it at high pressure straight away. The catch is the thin membrane inside the cell. The higher the pressure, the more hydrogen leaks through it into the oxygen, and that mixture becomes dangerous. This study looks for the pressure that gives the cheapest safe hydrogen.
+
+**Guess first:** Would you build the stack for 35 bar to save the compressor?
+
+<details>
+<summary>Show the answer</summary>
+
+Not in this model. At 35 bar the hydrogen costs 6.40 EUR/kg, at 1.5 bar with a compressor 4.71 EUR/kg. The thick membrane needed for safety wastes more electricity than the compressor uses.
+
+</details>
 
 ## Results
 
@@ -14,34 +27,50 @@ The question comes from the public thesis topics of the Chair of Thermal Energy 
 
 ![Main result](figures/fig3_cost.png)
 
-## The same model in three programs
+## One question, several programs
 
 | Program | File | Job |
 |---|---|---|
-| Python (NumPy, SciPy with HiGHS, pandas) | [python/model.py](python/model.py) | main model, all figures |
-| MATLAB R2026b | [matlab/model.m](matlab/model.m) | independent calculation, own figure |
+| Python (NumPy, SciPy, pandas) | [python/model.py](python/model.py) | main model |
+| Python (Matplotlib) | [python/run_all.py](python/run_all.py), [python/animate.py](python/animate.py) | figures and animation |
+| MATLAB R2026b | [matlab/model.m](matlab/model.m) | independent calculation |
+| MATLAB R2026b | [matlab/explore.m](matlab/explore.m) | price of a lower minimum load, solved with fminbnd |
 | GAMS 55 | [gams/model.gms](gams/model.gms) | optimization |
+| GAMS 55 | [gams/explore.gms](gams/explore.gms) | the same six cases as a nonlinear program |
+| Excel | [results/calculator.xlsx](results/calculator.xlsx) | change an input, see the result, no code needed |
 | Jupyter | [notebook.ipynb](notebook.ipynb) | short guided tour |
+| LaTeX | [paper/paper.tex](paper/paper.tex) | paper |
 
-The tests compare the results of all three programs.
+The [tests](tests) check that the programs agree.
+
+## Data
+
+The CSV and JSON files in `results/` were produced by the programs in this repository and may be reused under the MIT licence. Input values taken from other people are cited where they are used; my own assumptions are marked as assumed in the tables of the paper.
 
 ## Run it
 
 ```bash
 pip install -r requirements.txt
 python python/run_all.py
+python python/animate.py
 python -m pytest tests
 ```
 
-In MATLAB run `matlab/model.m`. In GAMS open the folder `gams` and run `model.gms`; the free demo licence is enough.
+In MATLAB run `matlab/model.m` and `matlab/explore.m`; no toolbox is needed. In GAMS open the folder `gams` and run the two `.gms` files; the free demo licence is enough. New to these programs? The [setup guide](SETUP.md) explains every step.
 
-## Work from BTU Cottbus-Senftenberg that this study builds on or relates to
+## Where the question comes from
+
+It is based on the public thesis topics of the Chair of Thermal Energy Technology at BTU Cottbus-Senftenberg: *Auslegung einer Hochdruck-AEM-Elektrolyse-Zelle / eines Hochdruck-AEM-Elektrolyse-Zellstapels* ([list of topics](https://www.b-tu.de/fg-thermische-energietechnik/lehre/abschlussarbeiten)). This is an independent working paper. It is not peer reviewed, and it is not a publication of the university or the chair.
+
+## Thanks to the authors this work relies on
+
+### BTU Cottbus-Senftenberg
 
 - N. P. Sakkas, F. Gillung, K. Thummar, R. Abang, and L. Röntzsch, "Advanced pressurized alkaline water electrolysis at high temperatures up to 130 °C," *International Journal of Hydrogen Energy*, vol. 149, Art. no. 150075, 2025, doi: 10.1016/j.ijhydene.2025.150075. https://doi.org/10.1016/j.ijhydene.2025.150075
 - F. Gillung, H. S. Dhanani, K. Thummar, B. Bonfanti, A. Ramunni, R. Thür, and L. Röntzsch, "Experimental evaluation of state-of-the-art electrode and separator materials under advanced alkaline water electrolysis operation conditions," *International Journal of Hydrogen Energy*, vol. 267, Art. no. 156997, 2026, doi: 10.1016/j.ijhydene.2026.156997. https://doi.org/10.1016/j.ijhydene.2026.156997
 - A. Reimann, P. Kohlenbach, L. Röntzsch, and C. Schneider, "Development and validation of a quasi-2D electrolysis stack model with a focus on dynamic thermal behavior," *International Journal of Hydrogen Energy*, vol. 118, pp. 457–471, 2025, doi: 10.1016/j.ijhydene.2025.03.225. https://doi.org/10.1016/j.ijhydene.2025.03.225
 
-## Other sources
+### Other sources
 
 - BTU Cottbus-Senftenberg, Chair of Thermal Energy Technology (2026). Topics for theses (in German), page dated 26.03.2026. https://www.b-tu.de/fg-thermische-energietechnik/lehre/abschlussarbeiten
 - M. Moreno-González, P. Mardle, S. Zhu, B. Gholamkhass, S. Jones, N. Chen, B. Britton, and S. Holdcroft, "One year operation of an anion exchange membrane water electrolyzer utilizing Aemion+® membrane: Minimal degradation, low H2 crossover and high efficiency," *Journal of Power Sources Advances*, vol. 19, Art. no. 100109, 2023, doi: 10.1016/j.powera.2023.100109. https://doi.org/10.1016/j.powera.2023.100109
@@ -53,7 +82,14 @@ In MATLAB run `matlab/model.m`. In GAMS open the folder `gams` and run `model.gm
 
 ## Limits
 
-See the section *Limitations* in the paper. Assumed inputs are marked as assumed in its tables.
+See the section *Limitations* in the paper.
+
+## The other studies in this series
+
+- [Mass and energy balance of a small alkaline electrolysis plant](https://github.com/errajat060/alkaline-electrolysis-plant-balance)
+- [Which metal hydride pair compresses hydrogen best with low-grade heat?](https://github.com/errajat060/metal-hydride-compressor-screening)
+- [Pipeline or on-site electrolysis? Hydrogen for a 100 MW consumer in south-west Germany](https://github.com/errajat060/hydrogen-pipeline-vs-onsite-germany)
+- [What is a flexible electrolyzer worth on the German electricity market of 2025?](https://github.com/errajat060/electrolyzer-day-ahead-market-2025)
 
 ## Licence
 
