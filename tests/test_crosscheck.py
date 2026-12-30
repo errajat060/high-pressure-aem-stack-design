@@ -10,3 +10,4 @@ def test_matlab():
 def test_gams():
     g = pd.read_csv(H/'results/gams_design.csv')
     for k in (0, 1, 2): assert abs(optimum(g.p_bar[k])['cost'] - g.cost_EUR_kg[k]) < 1e-4
+    assert g.p_bar[3] == 100 and np.isnan(g.cost_EUR_kg[3]) and optimum(100) is None                # no safe cell at 100 bar

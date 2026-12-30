@@ -19,5 +19,8 @@ model aem / all /;
 file out / '../results/gams_design.csv' /; put out; out.nd = 6; put 'p_bar,i_A_cm2,d_um,U_V,cost_EUR_kg' /;
 solve aem using nlp minimizing cost; put p.l:0:4 ',' i.l:0:5 ',' (100*d.l):0:3 ',' U.l:0:5 ',' cost.l:0:6 /;
 set k / 1*3 /; parameter pf(k) / 1 10, 2 35, 3 100 /;
-loop(k, p.fx = pf(k); solve aem using nlp minimizing cost; put p.l:0:4 ',' i.l:0:5 ',' (100*d.l):0:3 ',' U.l:0:5 ',' cost.l:0:6 /;);
+* At 100 bar no cell meets the crossover limit. The solver reports "infeasible" and the row stays empty (NaN).
+loop(k, p.fx = pf(k); solve aem using nlp minimizing cost;
+  if(aem.modelstat <= 2, put p.l:0:4 ',' i.l:0:5 ',' (100*d.l):0:3 ',' U.l:0:5 ',' cost.l:0:6 /;
+  else put pf(k):0:4 ',NaN,NaN,NaN,NaN' /;););
 putclose;
