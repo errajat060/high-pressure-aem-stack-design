@@ -7,7 +7,6 @@
 [![Tests](https://github.com/errajat060/high-pressure-aem-stack-design/actions/workflows/tests.yml/badge.svg)](https://github.com/errajat060/high-pressure-aem-stack-design/actions/workflows/tests.yml)
 [![Licence: MIT](https://img.shields.io/badge/licence-MIT-green)](LICENSE)
 [![Animated page](https://img.shields.io/badge/open-animated%20page-d9730d)](https://errajat060.github.io/high-pressure-aem-stack-design/)
-[![Cite this work](https://img.shields.io/badge/cite-CITATION.cff-blue)](CITATION.cff)
 [![Paper](https://img.shields.io/badge/paper-PDF-b31b1b)](paper/paper.pdf)
 [![ORCID](https://img.shields.io/badge/ORCID-0009--0009--8115--8099-A6CE39?logo=orcid&logoColor=white)](https://orcid.org/0009-0009-8115-8099)
 [![Portfolio](https://img.shields.io/badge/portfolio-12%20projects-1f5fa8)](https://github.com/errajat060/energy-modelling-projects)
@@ -116,21 +115,7 @@ It is based on the public thesis topics of the Chair of Thermal Energy Technolog
 
 ## Thanks to the authors this work relies on
 
-### BTU Cottbus-Senftenberg
-
-- N. P. Sakkas, F. Gillung, K. Thummar, R. Abang, and L. Röntzsch, "Advanced pressurized alkaline water electrolysis at high temperatures up to 130 °C," *International Journal of Hydrogen Energy*, vol. 149, Art. no. 150075, 2025, doi: 10.1016/j.ijhydene.2025.150075. https://doi.org/10.1016/j.ijhydene.2025.150075
-- F. Gillung, H. S. Dhanani, K. Thummar, B. Bonfanti, A. Ramunni, R. Thür, and L. Röntzsch, "Experimental evaluation of state-of-the-art electrode and separator materials under advanced alkaline water electrolysis operation conditions," *International Journal of Hydrogen Energy*, vol. 267, Art. no. 156997, 2026, doi: 10.1016/j.ijhydene.2026.156997. https://doi.org/10.1016/j.ijhydene.2026.156997
-- A. Reimann, P. Kohlenbach, L. Röntzsch, and C. Schneider, "Development and validation of a quasi-2D electrolysis stack model with a focus on dynamic thermal behavior," *International Journal of Hydrogen Energy*, vol. 118, pp. 457–471, 2025, doi: 10.1016/j.ijhydene.2025.03.225. https://doi.org/10.1016/j.ijhydene.2025.03.225
-
-### Other sources
-
-- BTU Cottbus-Senftenberg, Chair of Thermal Energy Technology (2026). Topics for theses (in German), page dated 26.03.2026. https://www.b-tu.de/fg-thermische-energietechnik/lehre/abschlussarbeiten
-- M. Moreno-González, P. Mardle, S. Zhu, B. Gholamkhass, S. Jones, N. Chen, B. Britton, and S. Holdcroft, "One year operation of an anion exchange membrane water electrolyzer utilizing Aemion+® membrane: Minimal degradation, low H2 crossover and high efficiency," *Journal of Power Sources Advances*, vol. 19, Art. no. 100109, 2023, doi: 10.1016/j.powera.2023.100109. https://doi.org/10.1016/j.powera.2023.100109
-- A. Klinger, O. Strobl, H. Michaels, M. Kress, N. Martic, A. Maltenberger, B. Britton, A. Belletti, R.-A. Eichel, and G. Schmid, "Transport of Hydrogen Through Anion Exchange Membranes in Water Electrolysis," *Advanced Materials Interfaces*, vol. 12, Art. no. 2400515, 2024, doi: 10.1002/admi.202400515. https://doi.org/10.1002/admi.202400515
-- E. S. Wienken, J. Compart, J. A. Puszkiel, T. Klassen, and J. Jepsen, "Zero-dimensional process simulation model of an anion exchange membrane water electrolyzer system," *Chemical Engineering Journal*, vol. 539, Art. no. 177238, 2026, doi: 10.1016/j.cej.2026.177238. https://doi.org/10.1016/j.cej.2026.177238
-- A. Emin, J. Liu, and X. Sun, "Recent Progress in Anion Exchange Membrane Water Electrolysis: From Membrane Materials to System Components," *Membranes*, vol. 16, Art. no. 185, 2026, doi: 10.3390/membranes16060185. https://doi.org/10.3390/membranes16060185
-- S. Koh, J. Ha, D. Kim, S. Kim, S. Jin, S. Choi, and B. Lee, "Life cycle and techno-economic assessment of anion exchange membrane electrolysis: Cradle-to-gate supply chain emissions and scale-dependent cost analysis," *Applied Energy*, vol. 427, Art. no. 128940, 2027, doi: 10.1016/j.apenergy.2026.128940. https://doi.org/10.1016/j.apenergy.2026.128940
-- R. L. LeRoy, C. T. Bowen, and D. J. LeRoy, "The Thermodynamics of Aqueous Water Electrolysis," *Journal of The Electrochemical Society*, vol. 127, pp. 1954–1962, 1980, doi: 10.1149/1.2130044. https://doi.org/10.1149/1.2130044
+The [paper](paper/paper.pdf) names the authors, with DOIs, whose data and ideas I use. Thank you for making them available.
 
 ## Limits
 
