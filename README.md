@@ -8,6 +8,8 @@
 
 **[Watch how it works in three steps](https://errajat060.github.io/energy-modelling-projects/#watch-high-pressure-aem-stack-design)** · [Interactive hub with all projects and case studies](https://errajat060.github.io/energy-modelling-projects/hub/)
 
+**Read this study on one page:** [English](https://errajat060.github.io/high-pressure-aem-stack-design/) · [Deutsch](https://errajat060.github.io/high-pressure-aem-stack-design/de/) · [Italiano](https://errajat060.github.io/high-pressure-aem-stack-design/it/). The page can also read itself aloud.
+
 **A new small model on this topic:** [When is a hot electrolyzer cheaper to run than PEM?](https://errajat060.github.io/energy-modelling-projects/hub/#study-soec) A first estimate with sliders, code and limits.
 
 [![Tests](https://github.com/errajat060/high-pressure-aem-stack-design/actions/workflows/tests.yml/badge.svg)](https://github.com/errajat060/high-pressure-aem-stack-design/actions/workflows/tests.yml)
