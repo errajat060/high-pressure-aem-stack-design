@@ -6,7 +6,7 @@
 
 <a href="https://errajat060.github.io/energy-modelling-projects/#watch-high-pressure-aem-stack-design"><img src="https://errajat060.github.io/energy-modelling-projects/scenes/high-pressure-aem-stack-design.svg" width="560" alt="Moving drawing. At low pressure hydrogen stays on its side of the membrane. At 35 bar some hydrogen slips through to the oxygen. At low load that becomes a safety limit. So pressure in the stack does not make hydrogen cheaper in this model."></a>
 
-**[Watch how it works in three steps](https://errajat060.github.io/energy-modelling-projects/#watch-high-pressure-aem-stack-design)** · [Interactive hub with all 14 projects](https://errajat060.github.io/energy-modelling-projects/hub/)
+**[Watch how it works in three steps](https://errajat060.github.io/energy-modelling-projects/#watch-high-pressure-aem-stack-design)** · [Interactive hub with all projects and case studies](https://errajat060.github.io/energy-modelling-projects/hub/)
 
 [![Tests](https://github.com/errajat060/high-pressure-aem-stack-design/actions/workflows/tests.yml/badge.svg)](https://github.com/errajat060/high-pressure-aem-stack-design/actions/workflows/tests.yml)
 [![Licence: MIT](https://img.shields.io/badge/licence-MIT-green)](LICENSE)
