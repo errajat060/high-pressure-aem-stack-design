@@ -93,7 +93,7 @@ Want to understand the calculation? The [lesson](LESSON.md) builds it up step by
 | Cost at 10 bar, 60 % minimum load, EUR/kg | 4.7230 | 4.7230 | 4.7230 |  |
 | Membrane at 10 bar, 20 % minimum load, µm | 215.8 | 215.8 | 215.8 |  |
 
-An empty field means that the program was not used for this number. The [tests](tests) compare the programs after every change, GitHub runs them on Linux and Windows, and I ran them on a Mac.
+An empty field means that the program was not used for this number. The [tests](tests) compare the programs after every change, and GitHub runs them on Linux and Windows.
 
 ## Knowledge used in this project
 
