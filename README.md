@@ -136,6 +136,15 @@ See the section *Limitations* in the paper.
 - [Pipeline or on-site electrolysis? Hydrogen for a 100 MW consumer in south-west Germany](https://github.com/errajat060/hydrogen-pipeline-vs-onsite-germany)
 - [What is a flexible electrolyzer worth on the German electricity market of 2025?](https://github.com/errajat060/electrolyzer-day-ahead-market-2025)
 
+<!-- related -->
+## Related projects
+
+- [How does a PEM electrolyzer behave, from the cell to the plant?](https://github.com/errajat060/pem-electrolyzer-model)
+- [Why does a hydrogen vessel get hot when it is filled?](https://github.com/errajat060/compressed-hydrogen-bunkering)
+- [How much hydrogen fits through an old gas pipe?](https://github.com/errajat060/hydrogen-pipeline-repurposing)
+- [All my projects](https://github.com/errajat060/energy-modelling-projects)
+<!-- /related -->
+
 ## Questions and thanks
 
 - **A question or a mistake?** [Open an issue](https://github.com/errajat060/high-pressure-aem-stack-design/issues/new) or [write to me from my website](https://errajat060.github.io/energy-modelling-projects/#write).
